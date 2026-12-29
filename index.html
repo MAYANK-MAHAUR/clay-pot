@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How does a Clay Pot cool water without anything?</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main>
+
+    <h1 class="write-slot">How does a Clay Pot cool drinking water without anything?</h1>
+
+    <figure class="photo">
+      <img
+        src="https://upload.wikimedia.org/wikipedia/commons/6/6d/Matka_in_Village.JPG"
+        alt="A traditional earthen clay water pot"
+      />
+      <figcaption class="write-slot">A photo of Matka(Clay Pot) -  photo by Mahlawat, CC BY-SA 3.0</figcaption>
+    </figure>
+
+    <p class="write-slot">In South Asia Matka(claypot) is famous to cool water in Summer without needing anything like electricity fridge etc.</p>
+
+    <p class="write-slot">Try Dragging and understand the concept:</p>
+
+    <p class="interactive-line">
+      Outside air:
+      <span
+        class="scrub"
+        id="scrub-temp"
+        data-min="18"
+        data-max="48"
+        data-value="38"
+        data-unit="°C"
+        role="slider"
+        tabindex="0"
+        aria-label="Outside air temperature"
+      >38°C</span>
+      &nbsp;·&nbsp;
+      Humidity:
+      <span
+        class="scrub scrub--water"
+        id="scrub-rh"
+        data-min="10"
+        data-max="95"
+        data-value="20"
+        data-unit="%"
+        role="slider"
+        tabindex="0"
+        aria-label="Humidity"
+      >20%</span>
+    </p>
+    <p class="drag-hint">← drag either number left or right →</p>
+
+    <div class="stage">
+      <svg id="pot-svg" viewBox="0 0 360 210" aria-label="Simple clay pot cooling drawing">
+        <g id="vapor-group" stroke="#3c738f" stroke-width="2" fill="none" stroke-linecap="round">
+          <path class="vapor v1" d="M126 112 Q112 96 122 80" />
+          <path class="vapor v2" d="M114 142 Q100 126 110 110" />
+          <path class="vapor v3" d="M234 112 Q248 96 238 80" />
+          <path class="vapor v4" d="M246 142 Q260 126 250 110" />
+        </g>
+
+        <ellipse cx="180" cy="186" rx="56" ry="7" fill="#ececec" />
+
+        <path d="M150 56 L154 80 L206 80 L210 56 Z" fill="#b95a3d" />
+        <ellipse cx="180" cy="56" rx="34" ry="7" fill="#9a452d" />
+        <ellipse cx="180" cy="56" rx="26" ry="4" fill="#3a231c" />
+
+        <path
+          d="M154 80 C112 92, 108 158, 146 180 C166 190, 194 190, 214 180 C252 158, 248 92, 206 80 Z"
+          fill="#c46345"
+        />
+
+        <path
+          id="wet-sheen"
+          d="M154 80 C112 92, 108 158, 146 180 C166 190, 194 190, 214 180 C252 158, 248 92, 206 80 Z"
+          fill="#2d6a87"
+          opacity="0.16"
+        />
+
+        <text
+          id="pot-temp-text"
+          x="180"
+          y="136"
+          text-anchor="middle"
+          font-family="ui-sans-serif, system-ui, sans-serif"
+          font-size="30"
+          font-weight="600"
+          fill="#fffaf3"
+        >27°C</text>
+        <text
+          id="pot-drop-text"
+          x="180"
+          y="158"
+          text-anchor="middle"
+          font-family="ui-sans-serif, system-ui, sans-serif"
+          font-size="12"
+          fill="#f7e9df"
+        >11°C cooler inside</text>
+      </svg>
+    </div>
+
+    <p class="write-slot">When humidity is low (dry air): There's lots of room in the air for water to evaporate, so heat leaves the pot fast and the water gets much cooler<br><br>
+      When humidity is high: The air is already crowded with water vapor, so barely any water can evaporate from the clay and the temperature hardly drops
+    </p>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
