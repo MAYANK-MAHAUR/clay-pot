@@ -84,10 +84,10 @@ const sunBtn = $("sun-btn");
 const clothToggleBtn = $("cloth-toggle");
 
 const STEPS = [
-  { tone: "clay", text: "Step 1: Fired unglazed clay is full of microscopic gaps that let liquid water wiggle outward slowly, even though the pot never visibly drips." },
-  { tone: "water", text: "Step 2: That tiny film of water coats the outer wall. If you touch a working matka on a hot day, it feels slightly damp and cool." },
-  { tone: "heat", text: "Step 3: Evaporating water needs heat energy to turn into vapor, so it pulls that heat straight out of the wet clay surface." },
-  { tone: "water", text: "Step 4: Heat keeps moving outward from the drinking water through the clay wall until cooling slows down at a natural limit set by humidity." },
+  { tone: "clay", text: "Step 1: They are made of clays so they mostly have very tiny pores through which water comes out on Clay Pot outer Surface" },
+  { tone: "water", text: "Step 2: All the thiny water molecules through hole covers full clay pot and it looks like its drenched in water from outside" },
+  { tone: "heat", text: "Step 3: That outside water absorbs heat from the surface and evaporates making the water inside it cooler" },
+  { tone: "water", text: "Step 4: It happens slowly-slowly and water gets cooled because of this phenomenon" },
 ];
 
 const airDots = Array.from({ length: 20 }, () => {
