@@ -176,17 +176,24 @@ function updatePot() {
 
 const canvas = $("draw-canvas");
 const ctx = canvas.getContext("2d");
-const LOGICAL_W = 640;
-const LOGICAL_H = 270;
-const DPR = Math.min(window.devicePixelRatio || 1, 2);
-canvas.width = LOGICAL_W * DPR;
-canvas.height = LOGICAL_H * DPR;
-ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-
 const pad = { top: 24, right: 26, bottom: 36, left: 52 };
-const plotW = LOGICAL_W - pad.left - pad.right;
+const LOGICAL_H = 270;
 const plotH = LOGICAL_H - pad.top - pad.bottom;
 const maxHours = 6;
+let logicalW = 640;
+let plotW = logicalW - pad.left - pad.right;
+
+function sizeCanvas() {
+  const w = Math.max(280, Math.round(canvas.getBoundingClientRect().width));
+  const dpr = Math.max(2, Math.min(window.devicePixelRatio || 1, 3));
+  logicalW = w;
+  plotW = logicalW - pad.left - pad.right;
+  canvas.width = Math.round(logicalW * dpr);
+  canvas.height = Math.round(LOGICAL_H * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+
+sizeCanvas();
 
 let guess = [];
 let drawing = false;
@@ -254,18 +261,18 @@ function drawChart(revealProgress, s = readState()) {
   const xFor = (h) => pad.left + (h / maxHours) * plotW;
   const yFor = (t) => pad.top + ((maxT - t) / (maxT - minT)) * plotH;
 
-  ctx.clearRect(0, 0, LOGICAL_W, LOGICAL_H);
+  ctx.clearRect(0, 0, logicalW, LOGICAL_H);
   ctx.font = '12px "Plus Jakarta Sans", sans-serif';
   ctx.textAlign = "right";
   ctx.textBaseline = "middle";
 
   for (let t = minT; t <= maxT; t += 10) {
-    const y = yFor(t);
+    const y = Math.round(yFor(t)) + 0.5;
     ctx.strokeStyle = "#ededed";
     ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.moveTo(pad.left, y);
-    ctx.lineTo(LOGICAL_W - pad.right, y);
+    ctx.lineTo(logicalW - pad.right, y);
     ctx.stroke();
     ctx.fillStyle = "#595959";
     ctx.fillText(`${t}°C`, pad.left - 8, y);
@@ -275,11 +282,14 @@ function drawChart(revealProgress, s = readState()) {
   ctx.textBaseline = "top";
   for (let h = 0; h <= maxHours; h += 2) ctx.fillText(`${h}h`, xFor(h), LOGICAL_H - pad.bottom + 10);
 
+  const axisX = Math.round(pad.left) + 0.5;
+  const axisY = Math.round(LOGICAL_H - pad.bottom) + 0.5;
   ctx.strokeStyle = "#c8c8c8";
+  ctx.lineWidth = 1;
   ctx.beginPath();
-  ctx.moveTo(pad.left, pad.top);
-  ctx.lineTo(pad.left, LOGICAL_H - pad.bottom);
-  ctx.lineTo(LOGICAL_W - pad.right, LOGICAL_H - pad.bottom);
+  ctx.moveTo(axisX, pad.top);
+  ctx.lineTo(axisX, axisY);
+  ctx.lineTo(logicalW - pad.right, axisY);
   ctx.stroke();
 
   if (guess.length <= 1 && revealProgress === 0) {
@@ -340,7 +350,7 @@ function animateReveal() {
 function getCanvasPoint(e) {
   const { minT, maxT } = getYBounds(readState());
   const rect = canvas.getBoundingClientRect();
-  const x = ((e.clientX - rect.left) / rect.width) * LOGICAL_W;
+  const x = ((e.clientX - rect.left) / rect.width) * logicalW;
   const y = ((e.clientY - rect.top) / rect.height) * LOGICAL_H;
   return {
     h: Math.max(0, Math.min(maxHours, ((x - pad.left) / plotW) * maxHours)),
@@ -437,6 +447,11 @@ clothToggleBtn.addEventListener("click", () => {
 });
 
 updatePot();
+
+const redrawSharp = () => { sizeCanvas(); drawChart(revealed ? 1 : 0); };
+if (window.ResizeObserver) new ResizeObserver(redrawSharp).observe(canvas);
+else window.addEventListener("resize", redrawSharp);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(redrawSharp);
 
 const thermalRail = $("thermal-rail");
 if (thermalRail && !CSS.supports("animation-timeline: scroll()")) {
