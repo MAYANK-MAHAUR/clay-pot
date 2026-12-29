@@ -31,7 +31,7 @@ h1 {
 
 p { margin: 0 0 1.35rem; }
 
-.write-slot { color: #666; }
+.write-slot { color: var(--text); }
 
 .photo { margin: 0 0 2rem; }
 .photo img {
