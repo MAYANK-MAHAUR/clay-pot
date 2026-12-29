@@ -2,108 +2,291 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>How does a Clay Pot cool water without anything?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <div class="thermal-rail" id="thermal-rail" aria-hidden="true"></div>
   <main>
 
-    <h1 class="write-slot">How does a Clay Pot cool drinking water without anything?</h1>
+    <h1>How does a Clay Pot cool drinking water without anything?</h1>
 
     <figure class="photo">
       <img
         src="https://upload.wikimedia.org/wikipedia/commons/e/e3/India_-_Colours_of_India_-_011a_-_Pots_for_sale_%28843121657%29.jpg"
         alt="Traditional earthen clay water pots (matkas) for sale in India"
+        width="2560"
+        height="1600"
       />
-      <figcaption class="write-slot">A photo of Matka(Clay Pot) - photo by McKay Savage, CC BY 2.0</figcaption>
     </figure>
 
-    <p class="write-slot">In South Asia Matka(claypot) is famous to cool water in Summer without needing anything like electricity fridge etc.</p>
+    <p class="lead">In South Asia, the matka (clay pot) cools drinking water all summer with zero electricity and no fridge.</p>
 
-    <p class="write-slot">Try Dragging and understand the concept:</p>
+    <section class="wall-section">
+      <h2>How does the water actually cool?</h2>
+      <p class="draw-sub">Tap a step to read what happens inside the wall.</p>
 
-    <p class="interactive-line">
-      Outside air:
-      <span
-        class="scrub"
-        id="scrub-temp"
-        data-min="18"
-        data-max="48"
-        data-value="38"
-        data-unit="°C"
-        role="slider"
-        tabindex="0"
-        aria-label="Outside air temperature"
-      >38°C</span>
-      &nbsp;·&nbsp;
-      Humidity:
-      <span
-        class="scrub scrub--water"
-        id="scrub-rh"
-        data-min="10"
-        data-max="95"
-        data-value="20"
-        data-unit="%"
-        role="slider"
-        tabindex="0"
-        aria-label="Humidity"
-      >20%</span>
-    </p>
-    <p class="drag-hint">← drag either number left or right →</p>
+      <div class="panels" id="cooling-panels" role="group" aria-label="Cooling steps">
+        <button type="button" class="panel is-active" aria-pressed="true">
+          <svg viewBox="0 0 150 138" aria-hidden="true">
+            <rect x="0" y="14" width="52" height="96" fill="#dcebf3" />
+            <rect x="52" y="8" width="44" height="108" rx="3" fill="#b95a3d" />
+            <path d="M52 34C64 30 80 38 96 34M52 62C66 66 80 58 96 62M52 90C66 86 82 94 96 90" stroke="#7d3420" stroke-width="4" fill="none" />
+            <path d="M66 33h.01M74 62h.01M68 90h.01" stroke="#256b8a" stroke-width="6" stroke-linecap="round" />
+            <text x="26" y="66" text-anchor="middle" font-size="9" fill="#18516b" font-weight="600">water</text>
+            <text x="74" y="130" text-anchor="middle" font-size="8.5" fill="#525252">tiny holes</text>
+          </svg>
+          <strong>1. Tiny holes</strong>
+          <span>Water seeps slowly through invisible pores in the clay.</span>
+        </button>
 
-    <div class="stage">
-      <svg id="pot-svg" viewBox="0 0 360 210" aria-label="Simple clay pot cooling drawing">
-        <g id="vapor-group" stroke="#3c738f" stroke-width="2" fill="none" stroke-linecap="round">
-          <path class="vapor v1" d="M126 112 Q112 96 122 80" />
-          <path class="vapor v2" d="M114 142 Q100 126 110 110" />
-          <path class="vapor v3" d="M234 112 Q248 96 238 80" />
-          <path class="vapor v4" d="M246 142 Q260 126 250 110" />
-        </g>
+        <button type="button" class="panel" data-panel="1" aria-pressed="false">
+          <svg viewBox="0 0 150 138" aria-hidden="true">
+            <rect x="0" y="14" width="52" height="96" fill="#dcebf3" />
+            <rect x="52" y="8" width="44" height="108" rx="3" fill="#b95a3d" />
+            <path d="M52 34C64 30 80 38 96 34M52 62C66 66 80 58 96 62M52 90C66 86 82 94 96 90" stroke="#7d3420" stroke-width="4" fill="none" />
+            <rect x="96" y="14" width="8" height="96" rx="4" fill="#3a8cb0" />
+            <path d="M101 34h.01M101 62h.01M101 90h.01" stroke="#256b8a" stroke-width="10" stroke-linecap="round" />
+            <text x="128" y="65" text-anchor="middle" font-size="9" fill="#18516b" font-weight="600">wet</text>
+            <text x="74" y="130" text-anchor="middle" font-size="8.5" fill="#525252">outer surface</text>
+          </svg>
+          <strong>2. Wet surface</strong>
+          <span>Drops collect as a thin wet layer on the outside.</span>
+        </button>
 
-        <ellipse cx="180" cy="186" rx="56" ry="7" fill="#ececec" />
+        <button type="button" class="panel" data-panel="2" aria-pressed="false">
+          <svg viewBox="0 0 150 138" aria-hidden="true">
+            <rect x="0" y="14" width="46" height="96" fill="#dcebf3" />
+            <rect x="46" y="8" width="42" height="108" rx="3" fill="#b95a3d" />
+            <rect x="88" y="14" width="7" height="96" rx="3.5" fill="#3a8cb0" opacity="0.65" />
+            <path d="M106 44Q116 36 110 24M118 70Q130 60 122 46M108 96Q120 86 114 74" stroke="#d96b27" stroke-width="2.2" fill="none" stroke-linecap="round" />
+            <line x1="88" y1="62" x2="108" y2="62" stroke="#d96b27" stroke-width="2" />
+            <polygon points="106,58 114,62 106,66" fill="#d96b27" />
+            <text x="128" y="30" text-anchor="middle" font-size="8.5" fill="#a84812" font-weight="700">vapor</text>
+            <text x="67" y="130" text-anchor="middle" font-size="8.5" fill="#525252">takes heat away</text>
+          </svg>
+          <strong>3. Evaporates</strong>
+          <span>Heat from the surface turns the wet layer into vapor.</span>
+        </button>
 
-        <path d="M150 56 L154 80 L206 80 L210 56 Z" fill="#b95a3d" />
-        <ellipse cx="180" cy="56" rx="34" ry="7" fill="#9a452d" />
-        <ellipse cx="180" cy="56" rx="26" ry="4" fill="#3a231c" />
+        <button type="button" class="panel" data-panel="3" aria-pressed="false">
+          <svg viewBox="0 0 150 138" aria-hidden="true">
+            <rect x="0" y="14" width="52" height="96" fill="#bcdceb" />
+            <rect x="52" y="8" width="44" height="108" rx="3" fill="#9c6a5c" />
+            <line x1="40" y1="62" x2="88" y2="62" stroke="#d96b27" stroke-width="2" stroke-dasharray="3 3" />
+            <polygon points="86,58 94,62 86,66" fill="#d96b27" />
+            <path d="M108 54Q120 42 114 30" stroke="#d96b27" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.8" />
+            <text x="26" y="63" text-anchor="middle" font-size="11" fill="#18516b" font-weight="700" id="panel-cool-temp">30°C</text>
+            <text x="26" y="77" text-anchor="middle" font-size="8" fill="#18516b">inside</text>
+            <text x="74" y="130" text-anchor="middle" font-size="8.5" fill="#525252">heat leaves</text>
+          </svg>
+          <strong>4. Water cools</strong>
+          <span>As heat escapes outside, the water inside gets cold.</span>
+        </button>
+      </div>
 
-        <path
-          d="M154 80 C112 92, 108 158, 146 180 C166 190, 194 190, 214 180 C252 158, 248 92, 206 80 Z"
-          fill="#c46345"
-        />
+      <p class="panel-detail" id="panel-detail" aria-live="polite"></p>
+    </section>
 
-        <path
-          id="wet-sheen"
-          d="M154 80 C112 92, 108 158, 146 180 C166 190, 194 190, 214 180 C252 158, 248 92, 206 80 Z"
-          fill="#2d6a87"
-          opacity="0.16"
-        />
+    <p class="try-lead">Pick a city or drag the sliders to see how weather changes cooling:</p>
 
-        <text
-          id="pot-temp-text"
-          x="180"
-          y="136"
-          text-anchor="middle"
-          font-family="ui-sans-serif, system-ui, sans-serif"
-          font-size="30"
-          font-weight="600"
-          fill="#fffaf3"
-        >27°C</text>
-        <text
-          id="pot-drop-text"
-          x="180"
-          y="158"
-          text-anchor="middle"
-          font-family="ui-sans-serif, system-ui, sans-serif"
-          font-size="12"
-          fill="#f7e9df"
-        >11°C cooler inside</text>
-      </svg>
+    <div class="pill-group" role="group" aria-label="City presets">
+      <span class="group-label">City</span>
+      <div class="pill-row">
+        <button type="button" class="city-btn is-active" data-temp="42" data-rh="18" aria-pressed="true">Rajasthan (dry)</button>
+        <button type="button" class="city-btn" data-temp="33" data-rh="85" aria-pressed="false">Mumbai (humid)</button>
+        <button type="button" class="city-btn" data-temp="40" data-rh="35" aria-pressed="false">Delhi (summer)</button>
+      </div>
     </div>
 
-    <p class="write-slot">When humidity is low (dry air): There's lots of room in the air for water to evaporate, so heat leaves the pot fast and the water gets much cooler<br><br>
-      When humidity is high: The air is already crowded with water vapor, so barely any water can evaporate from the clay and the temperature hardly drops
-    </p>
+    <div class="controls">
+      <label class="control" for="temp-slider">
+        <span class="control-top">Outside air <strong id="temp-val">42°C</strong></span>
+        <input type="range" id="temp-slider" min="18" max="48" value="42" aria-valuetext="42°C" />
+      </label>
+      <label class="control" for="rh-slider">
+        <span class="control-top">Humidity <strong id="rh-val">18%</strong></span>
+        <input type="range" id="rh-slider" min="10" max="95" value="18" aria-valuetext="18%" />
+      </label>
+    </div>
+
+    <div class="live-box">
+      <figure class="real-pot-figure">
+        <img
+          src="https://upload.wikimedia.org/wikipedia/commons/4/48/Mannada_Kara_%28Earthen_Water_Pot%29.jpg"
+          alt="Unglazed earthen water pot (matka)"
+          width="1204"
+          height="1600"
+          loading="lazy"
+        />
+        <div class="pot-badge" aria-live="polite">
+          <strong id="pot-temp-text">30°C</strong>
+          <span id="pot-drop-text">12°C cooler inside</span>
+        </div>
+      </figure>
+
+      <div class="air-card">
+        <div class="air-title">Space in the air for water vapor</div>
+        <div class="air-legend">
+          <span><i class="legend-dot is-full"></i> moisture in air</span>
+          <span><i class="legend-dot"></i> empty space (~5% each)</span>
+        </div>
+        <div class="air-dots" id="air-dots" aria-hidden="true"></div>
+        <div class="air-summary" id="air-summary" aria-live="polite"></div>
+        <p class="temp-ref">Reference: room air is about 25°C, fridge water is about 4°C.</p>
+      </div>
+    </div>
+
+    <p>When humidity is low (dry air), there is lots of room in the air for water to evaporate, so heat leaves the pot fast and the water gets much cooler.</p>
+    <p>When humidity is high, the air is already crowded with water vapor, so barely any water can evaporate from the clay and the temperature hardly drops.</p>
+
+    <section class="place-section">
+      <h2>Shade vs. direct sun</h2>
+      <p class="draw-sub">Even a good clay pot struggles if sunlight keeps heating it back up.</p>
+
+      <div class="place-toggle" role="group" aria-label="Choose pot placement">
+        <button type="button" class="place-btn is-active" id="shade-btn" data-sun="false" aria-pressed="true">In shade</button>
+        <button type="button" class="place-btn" id="sun-btn" data-sun="true" aria-pressed="false">In direct sun</button>
+      </div>
+
+      <div class="place-stage is-shade" id="place-stage">
+        <div class="scene-sky" aria-hidden="true">
+          <div class="scene-sun">
+            <svg viewBox="0 0 84 84" class="sun-rays"><path d="M42 4v11M42 69v11M4 42h11M69 42h11M15 15l8 8M61 61l8 8M69 15l-8 8M23 61l-8 8" stroke="#f2a93b" stroke-width="3" stroke-linecap="round" /></svg>
+          </div>
+          <div class="scene-shade-roof"></div>
+          <div class="heat-beams"><span></span><span></span><span></span></div>
+          <div class="cool-mist"><span></span><span></span><span></span></div>
+          <div class="scene-pot-wrap">
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/1/18/Clay_water_pot_with_lid.jpg"
+              alt="Unglazed clay water pot"
+              width="1616"
+              height="1920"
+              loading="lazy"
+            />
+          </div>
+        </div>
+
+        <div class="place-readout" aria-live="polite">
+          <strong id="place-temp">30°C</strong>
+          <span id="place-diff">12°C cooler inside</span>
+          <p id="place-desc">In the shade, evaporation only has to cool the water, so the pot reaches its full cooling drop.</p>
+          <div class="place-pair">
+            <span>Shade: <b id="place-shade-val">30°C</b></span>
+            <span>Sun: <b id="place-sun-val">34°C</b></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="draw-section">
+      <h2>Draw your guess</h2>
+      <p class="draw-sub">How does the water temperature change over 6 hours?</p>
+
+      <div class="draw-wrap">
+        <canvas id="draw-canvas" width="640" height="270" role="img" aria-label="Interactive chart showing clay pot water temperature over 6 hours">
+          Interactive 6-hour water temperature chart. Use the sliders above and click Reveal real curve to see the calculated curve.
+        </canvas>
+      </div>
+
+      <div class="draw-bar">
+        <span class="draw-legend">
+          <i class="dot dot-guess"></i> your guess
+          <i class="dot dot-real"></i> plain clay
+          <i class="dot dot-compare" id="compare-legend-dot" hidden></i>
+          <span id="compare-legend-label" hidden></span>
+        </span>
+        <div class="draw-actions">
+          <button type="button" id="reveal-btn">Reveal real curve</button>
+          <button type="button" id="reset-draw-btn">Clear</button>
+        </div>
+      </div>
+
+      <p class="draw-status" id="draw-status" aria-live="polite"></p>
+    </section>
+
+    <section class="compare-section">
+      <h2>Why not a metal bottle or a painted pot?</h2>
+      <p class="draw-sub">Tap any container to plot its 6-hour line on the chart above.</p>
+
+      <div class="compare-grid" id="compare-grid" role="group" aria-label="Compare containers on chart">
+        <button type="button" class="panel cmp-card" data-kind="steel" aria-pressed="false">
+          <div class="cmp-img-wrap cmp-bg-steel">
+            <svg viewBox="0 0 180 130" aria-hidden="true">
+              <rect x="74" y="16" width="32" height="12" rx="3" fill="#596369" />
+              <rect x="64" y="28" width="52" height="82" rx="10" fill="#8d979e" stroke="#596369" stroke-width="2" />
+              <rect x="72" y="38" width="8" height="62" rx="4" fill="#c7d0d6" opacity="0.7" />
+              <path d="M126 54h18M126 70h14" stroke="#8d979e" stroke-width="2" stroke-linecap="round" />
+              <path d="M138 48l10 12M148 48l-10 12" stroke="#9c462c" stroke-width="2" stroke-linecap="round" />
+              <text x="90" y="122" text-anchor="middle" font-size="9" font-weight="600" fill="#525c61">solid wall</text>
+            </svg>
+            <span class="cmp-temp" id="cmp-steel-temp">42°C</span>
+          </div>
+          <strong>Metal bottle</strong>
+          <span>Solid wall. No holes, no evaporation.</span>
+        </button>
+
+        <button type="button" class="panel cmp-card" data-kind="painted" aria-pressed="false">
+          <div class="cmp-img-wrap cmp-bg-clay">
+            <svg viewBox="0 0 180 130" aria-hidden="true">
+              <path d="M72 22L74 38h32l2-16Z" fill="#b95a3d" />
+              <ellipse cx="90" cy="22" rx="20" ry="5" fill="#9c462c" />
+              <path d="M74 38C48 46 46 90 68 106C80 113 100 113 112 106C134 90 132 46 106 38Z" fill="#cf6c4c" />
+              <path d="M55 68Q90 80 125 68" stroke="#fff" stroke-width="4" fill="none" opacity="0.85" />
+              <path d="M58 84Q90 95 122 84" stroke="#256b8a" stroke-width="4" fill="none" opacity="0.8" />
+              <path d="M74 38C48 46 46 90 68 106C80 113 100 113 112 106C134 90 132 46 106 38Z" fill="none" stroke="#6f2f1c" stroke-width="3" />
+              <circle cx="136" cy="60" r="2.6" fill="#256b8a" opacity="0.7" />
+              <path d="M138 54l10 12M148 54l-10 12" stroke="#9c462c" stroke-width="2" stroke-linecap="round" />
+              <text x="90" y="124" text-anchor="middle" font-size="9" font-weight="600" fill="#7d3420">sealed pores</text>
+            </svg>
+            <span class="cmp-temp" id="cmp-painted-temp">41°C</span>
+          </div>
+          <strong>Painted matka</strong>
+          <span>Paint seals the tiny holes shut so water stays trapped.</span>
+        </button>
+
+        <button type="button" class="panel cmp-card is-active" data-kind="clay" aria-pressed="true">
+          <div class="cmp-img-wrap cmp-bg-water">
+            <svg viewBox="0 0 180 130" aria-hidden="true">
+              <path d="M40 70Q30 58 38 44M140 70Q150 58 142 44" stroke="#256b8a" stroke-width="2.4" fill="none" stroke-linecap="round" />
+              <path d="M30 88Q20 76 28 62M150 88Q160 76 152 62" stroke="#256b8a" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.75" />
+              <path d="M72 22L74 38h32l2-16Z" fill="#b95a3d" />
+              <ellipse cx="90" cy="22" rx="20" ry="5" fill="#9c462c" />
+              <path d="M74 38C48 46 46 90 68 106C80 113 100 113 112 106C134 90 132 46 106 38Z" fill="#b95a3d" />
+              <path d="M72 64h.01M88 56h.01M106 66h.01M78 84h.01M100 88h.01" stroke="#6f2f1c" stroke-width="3.6" stroke-linecap="round" opacity="0.7" />
+              <path d="M66 78h.01M114 78h.01" stroke="#dcebf3" stroke-width="3" stroke-linecap="round" />
+              <text x="90" y="124" text-anchor="middle" font-size="9" font-weight="600" fill="#1b5068">open pores</text>
+            </svg>
+            <span class="cmp-temp cmp-temp--cool" id="cmp-clay-temp">30°C</span>
+          </div>
+          <strong>Plain clay matka</strong>
+          <span>Open pores let water seep out, evaporate, and cool.</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="trick-section">
+      <h2>Did you know? The wet cloth trick</h2>
+      <p class="draw-sub">Wrap a damp cloth around a regular metal bottle and it cools water the same way a matka does.</p>
+
+      <div class="trick-box">
+        <div class="trick-info">
+          <div class="trick-temp-col" aria-live="polite">
+            <strong id="cloth-temp">42°C</strong>
+            <span id="cloth-status">Dry metal bottle, stays warm as outside air</span>
+          </div>
+          <p class="trick-compare" id="cloth-compare">A plain clay matka reaches 30°C here because its pores stay steadily damp.</p>
+        </div>
+        <button type="button" id="cloth-toggle" class="cloth-btn" aria-pressed="false">Wrap wet cloth</button>
+      </div>
+
+      <p class="closing-line">In the end, a matka does not make cold. It gives water a tiny exit to evaporate, and nature does the rest.</p>
+    </section>
 
   </main>
 
